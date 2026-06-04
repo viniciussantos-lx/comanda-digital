@@ -1,0 +1,32 @@
+<div class="page-container">
+  <h1 class="page-title">Estoque</h1>
+  <p class="page-subtitle">Saldo atual e alertas de reabastecimento</p>
+
+  @if (carregando()) {
+    <div class="text-center mt-3"><mat-spinner diameter="40" style="margin:auto"></mat-spinner></div>
+  } @else {
+    @if (alertas().length > 0) {
+      <div class="alerta-box">
+        <mat-icon>warning</mat-icon>
+        {{ alertas().length }} ingrediente(s) abaixo do mínimo:
+        {{ alertas().slice(0,3).map(a => a.nome).join(', ') }}{{ alertas().length > 3 ? '...' : '' }}
+      </div>
+    } @else {
+      <div class="ok-box"><mat-icon>check_circle</mat-icon> Todos os ingredientes com estoque adequado</div>
+    }
+
+    <mat-card class="mt-2">
+      <h3 class="card-title">Saldo por ingrediente</h3>
+      @for (i of saldo(); track i.id) {
+        <div class="estoque-item">
+          <div class="info">
+            <div class="nome">{{ i.nome }}</div>
+            <div class="sku">{{ i.sku }} · mín: {{ i.estoqueMinimo }} {{ i.unidadeMedida }}</div>
+          </div>
+          <div class="barra"><mat-progress-bar [value]="pct(i)" [color]="cor(i)"></mat-progress-bar></div>
+          <div class="qtd" [class.baixo]="i.alertaEstoqueBaixo">{{ i.saldoAtual | number:'1.2-2' }} {{ i.unidadeMedida }}</div>
+        </div>
+      }
+    </mat-card>
+  }
+</div>

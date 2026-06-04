@@ -1,0 +1,24 @@
+.container { height: 100vh; }
+.sidenav { width: 240px; background: #1a1a2e; color: #fff; display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 12px; padding: 20px 16px; border-bottom: 1px solid #2a2a4e;
+  .brand-icon { font-size: 28px; }
+  .brand-name { font-size: 18px; font-weight: 700; color: #ff5722; }
+  .brand-sub { font-size: 11px; color: #888; }
+}
+mat-nav-list { flex: 1;
+  a { color: #bbb;
+    mat-icon { color: #bbb; }
+    &.ativo { background: rgba(255,87,34,.15); color: #ff5722;
+      mat-icon { color: #ff5722; }
+    }
+  }
+}
+.user-box { display: flex; align-items: center; gap: 10px; padding: 16px; border-top: 1px solid #2a2a4e;
+  .avatar { width: 36px; height: 36px; border-radius: 50%; background: #ff5722; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .user-info { flex: 1; }
+  .user-nome { font-size: 13px; font-weight: 500; }
+  .user-perfil { font-size: 11px; color: #888; }
+  button { color: #bbb; }
+}
+.content { background: #f5f5f7; }

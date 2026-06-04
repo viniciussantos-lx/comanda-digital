@@ -1,0 +1,55 @@
+<mat-toolbar color="primary" class="topbar">
+  <span class="logo">🍳 Comanda Digital</span>
+  <span class="spacer"></span>
+  <button mat-button (click)="irMeusPedidos()"><mat-icon>receipt_long</mat-icon> Meus Pedidos</button>
+  <button mat-button (click)="sair()"><mat-icon>logout</mat-icon> Sair</button>
+</mat-toolbar>
+
+<div class="page-container">
+  <h1 class="page-title">Cardápio</h1>
+  <p class="page-subtitle">Escolha seus pratos favoritos e monte seu pedido</p>
+
+  <mat-chip-listbox class="cats">
+    @for (cat of categorias(); track cat) {
+      <mat-chip-option [selected]="categoriaSelecionada() === cat"
+                       (click)="categoriaSelecionada.set(cat)">{{ cat }}</mat-chip-option>
+    }
+  </mat-chip-listbox>
+
+  @if (carregando()) {
+    <div class="text-center mt-3"><mat-spinner diameter="40" style="margin:auto"></mat-spinner></div>
+  } @else {
+    <div class="cards-grid mt-2">
+      @for (prato of pratosFiltrados(); track prato.id) {
+        <mat-card class="prato-card">
+          <div class="prato-img">{{ emoji(prato.nome) }}</div>
+          <mat-card-content>
+            <h3>{{ prato.nome }}</h3>
+            <p class="desc">{{ prato.descricao }}</p>
+            <div class="prato-footer">
+              <span class="preco">{{ prato.precoVenda | currency:'BRL' }}</span>
+              @if (prato.foodCostPercent) {
+                <span class="fc" [class]="fcClasse(prato.foodCostPercent)">FC {{ prato.foodCostPercent | number:'1.1-1' }}%</span>
+              }
+            </div>
+            @if (prato.tempoPreparoMin) {
+              <p class="tempo"><mat-icon>schedule</mat-icon> {{ prato.tempoPreparoMin }} min</p>
+            }
+            <button mat-raised-button color="primary" class="full-width" (click)="abrirAdicionar(prato)">
+              <mat-icon>add_shopping_cart</mat-icon> Adicionar
+            </button>
+          </mat-card-content>
+        </mat-card>
+      } @empty {
+        <p>Nenhum prato disponível no momento.</p>
+      }
+    </div>
+  }
+</div>
+
+@if (carrinho.quantidadeTotal() > 0) {
+  <button mat-fab extended color="accent" class="cart-fab" (click)="abrirCarrinho()">
+    <mat-icon [matBadge]="carrinho.quantidadeTotal()" matBadgeColor="warn">shopping_cart</mat-icon>
+    Carrinho · {{ carrinho.total() | currency:'BRL' }}
+  </button>
+}

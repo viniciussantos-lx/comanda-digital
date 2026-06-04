@@ -1,0 +1,15 @@
+.reg-wrap {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  padding: 20px;
+}
+.reg-card { width: 100%; max-width: 460px; padding: 32px; }
+.brand { text-align: center; margin-bottom: 24px;
+  .brand-icon { font-size: 40px; }
+  h1 { font-size: 24px; margin: 8px 0 4px; color: #ff5722; }
+  p { font-size: 13px; color: #888; margin: 0; }
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.login-link { text-align: center; margin-top: 16px; font-size: 13px;
+  a { color: #ff5722; text-decoration: none; font-weight: 500; }
+}

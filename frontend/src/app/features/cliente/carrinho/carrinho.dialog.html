@@ -1,0 +1,60 @@
+<h2 mat-dialog-title>🛒 Seu Carrinho</h2>
+<mat-dialog-content>
+  @if (carrinho.itens().length === 0) {
+    <p class="vazio">Carrinho vazio</p>
+  } @else {
+    @for (item of carrinho.itens(); track $index) {
+      <div class="cart-item">
+        <span class="emoji">{{ emoji(item.prato.nome) }}</span>
+        <div class="info">
+          <div class="nome">{{ item.prato.nome }}</div>
+          @if (item.observacoes) { <div class="obs">📝 {{ item.observacoes }}</div> }
+          <div class="qtd-ctrl">
+            <button mat-icon-button (click)="carrinho.alterarQuantidade($index, -1)"><mat-icon>remove</mat-icon></button>
+            <span>{{ item.quantidade }}</span>
+            <button mat-icon-button (click)="carrinho.alterarQuantidade($index, 1)"><mat-icon>add</mat-icon></button>
+            <button mat-icon-button color="warn" (click)="carrinho.remover($index)"><mat-icon>delete</mat-icon></button>
+          </div>
+        </div>
+        <span class="preco">{{ item.subtotal | currency:'BRL' }}</span>
+      </div>
+    }
+
+    <div class="total-row">
+      <span>Total</span>
+      <strong>{{ carrinho.total() | currency:'BRL' }}</strong>
+    </div>
+
+    <h3 class="secao">Forma de pagamento</h3>
+    <mat-radio-group [(ngModel)]="formaPagamento" class="pagamento">
+      @for (forma of formasPagamento; track forma) {
+        <mat-radio-button [value]="forma">{{ forma }}</mat-radio-button>
+      }
+    </mat-radio-group>
+
+    @if (formaPagamento === 'Dinheiro') {
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Troco para quanto? (opcional)</mat-label>
+        <input matInput type="number" [(ngModel)]="troco" placeholder="Ex: 50.00">
+      </mat-form-field>
+    }
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Endereço de entrega *</mat-label>
+      <input matInput [(ngModel)]="endereco" placeholder="Rua, número, bairro, cidade">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Observações (opcional)</mat-label>
+      <input matInput [(ngModel)]="observacoes" placeholder="Ex: apartamento 42">
+    </mat-form-field>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="ref.close()">Fechar</button>
+  @if (carrinho.itens().length > 0) {
+    <button mat-raised-button color="primary" (click)="confirmar()" [disabled]="enviando()">
+      ✓ Confirmar Pedido
+    </button>
+  }
+</mat-dialog-actions>

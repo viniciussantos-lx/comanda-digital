@@ -1,0 +1,61 @@
+<div class="page-container">
+  <h1 class="page-title">Pedidos</h1>
+  <p class="page-subtitle">Gerenciamento completo de pedidos</p>
+
+  <mat-chip-listbox class="filtros">
+    @for (f of filtros; track f) {
+      <mat-chip-option [selected]="filtro() === f" (click)="filtro.set(f)">
+        {{ f === 'todos' ? 'Todos' : labelStatus(f) }}
+      </mat-chip-option>
+    }
+  </mat-chip-listbox>
+
+  <mat-card class="mt-2">
+    @if (carregando()) {
+      <div class="text-center"><mat-spinner diameter="36" style="margin:auto"></mat-spinner></div>
+    } @else {
+      <table mat-table [dataSource]="pedidosFiltrados()">
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>#</th>
+          <td mat-cell *matCellDef="let p"><strong>#{{ p.id }}</strong></td>
+        </ng-container>
+        <ng-container matColumnDef="cliente">
+          <th mat-header-cell *matHeaderCellDef>Cliente</th>
+          <td mat-cell *matCellDef="let p">{{ p.usuarioNome }}</td>
+        </ng-container>
+        <ng-container matColumnDef="itens">
+          <th mat-header-cell *matHeaderCellDef>Itens</th>
+          <td mat-cell *matCellDef="let p">{{ p.itens.length }} item(ns)</td>
+        </ng-container>
+        <ng-container matColumnDef="total">
+          <th mat-header-cell *matHeaderCellDef>Total</th>
+          <td mat-cell *matCellDef="let p"><strong>{{ p.valorTotal | currency:'BRL' }}</strong></td>
+        </ng-container>
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let p">
+            <span class="status-chip status-{{ p.status.toLowerCase() }}">{{ labelStatus(p.status) }}</span>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="criado">
+          <th mat-header-cell *matHeaderCellDef>Criado</th>
+          <td mat-cell *matCellDef="let p">{{ p.criadoEm | date:'dd/MM HH:mm' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="acoes">
+          <th mat-header-cell *matHeaderCellDef>Ações</th>
+          <td mat-cell *matCellDef="let p">
+            @if (proximoStatus(p.status); as prox) {
+              <button mat-stroked-button color="primary" (click)="avancar(p, prox.valor)">{{ prox.label }}</button>
+            }
+            @if (podeCancelar(p.status)) {
+              <button mat-icon-button color="warn" (click)="cancelar(p)"><mat-icon>close</mat-icon></button>
+            }
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+        <tr mat-row *matRowDef="let row; columns: colunas"></tr>
+      </table>
+      @if (pedidosFiltrados().length === 0) { <p class="text-center mt-2">Nenhum pedido encontrado</p> }
+    }
+  </mat-card>
+</div>

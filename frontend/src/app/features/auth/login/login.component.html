@@ -1,0 +1,57 @@
+<div class="login-wrap">
+  <mat-card class="login-card">
+    <div class="brand">
+      <span class="brand-icon">🍳</span>
+      <h1>Comanda Digital</h1>
+      <p>Sistema de Pedidos — Dark Kitchen</p>
+    </div>
+
+    <div class="creds-hint">
+      <strong>Admin:</strong> admin&#64;email.com / senha123<br>
+      <strong>Gerente:</strong> gerente&#64;email.com / senha123<br>
+      <strong>Cozinha:</strong> cozinha&#64;email.com / senha123<br>
+      <strong>Cliente:</strong> cliente&#64;email.com / senha123
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="entrar()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>E-mail</mat-label>
+        <input matInput type="email" formControlName="email">
+        <mat-icon matSuffix>email</mat-icon>
+        @if (form.get('email')?.hasError('required') && form.get('email')?.touched) {
+          <mat-error>E-mail é obrigatório</mat-error>
+        }
+        @if (form.get('email')?.hasError('email')) {
+          <mat-error>E-mail inválido</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Senha</mat-label>
+        <input matInput type="password" formControlName="senha">
+        <mat-icon matSuffix>lock</mat-icon>
+        @if (form.get('senha')?.hasError('required') && form.get('senha')?.touched) {
+          <mat-error>Senha é obrigatória</mat-error>
+        }
+        @if (form.get('senha')?.hasError('minlength')) {
+          <mat-error>Mínimo 6 caracteres</mat-error>
+        }
+      </mat-form-field>
+
+      @if (erro) { <div class="erro-msg">{{ erro }}</div> }
+
+      <button mat-raised-button color="primary" class="full-width btn-entrar"
+              type="submit" [disabled]="carregando">
+        @if (carregando) {
+          <mat-spinner diameter="20"></mat-spinner>
+        } @else {
+          Entrar no sistema
+        }
+      </button>
+    </form>
+
+    <div class="registro-link">
+      Não tem conta? <a routerLink="/registro">Criar conta de cliente</a>
+    </div>
+  </mat-card>
+</div>

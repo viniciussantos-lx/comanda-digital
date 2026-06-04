@@ -1,0 +1,43 @@
+<h2 mat-dialog-title>{{ usuario ? 'Editar' : 'Novo' }} Usuário</h2>
+<mat-dialog-content [formGroup]="form">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Nome completo *</mat-label>
+    <input matInput formControlName="nome">
+    @if (form.get('nome')?.hasError('required') && form.get('nome')?.touched) { <mat-error>Nome é obrigatório</mat-error> }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>E-mail *</mat-label>
+    <input matInput type="email" formControlName="email">
+    @if (form.get('email')?.hasError('email')) { <mat-error>E-mail inválido</mat-error> }
+  </mat-form-field>
+
+  <div class="form-row">
+    <mat-form-field appearance="outline">
+      <mat-label>{{ usuario ? 'Nova senha (deixe em branco p/ manter)' : 'Senha *' }}</mat-label>
+      <input matInput type="password" formControlName="senha">
+      @if (form.get('senha')?.hasError('minlength')) { <mat-error>Mínimo 6 caracteres</mat-error> }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Perfil *</mat-label>
+      <mat-select formControlName="perfil">
+        @for (p of perfis; track p) { <mat-option [value]="p">{{ p }}</mat-option> }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="form-row">
+    <mat-form-field appearance="outline">
+      <mat-label>Telefone</mat-label>
+      <input matInput formControlName="telefone">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Endereço</mat-label>
+      <input matInput formControlName="endereco">
+    </mat-form-field>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="ref.close()">Cancelar</button>
+  <button mat-raised-button color="primary" (click)="salvar()">💾 Salvar</button>
+</mat-dialog-actions>

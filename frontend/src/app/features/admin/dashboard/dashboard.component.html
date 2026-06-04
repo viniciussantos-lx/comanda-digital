@@ -1,0 +1,62 @@
+<div class="page-container">
+  <h1 class="page-title">Dashboard</h1>
+  <p class="page-subtitle">{{ hoje | date:'EEEE, d \'de\' MMMM \'de\' y' }}</p>
+
+  @if (carregando()) {
+    <div class="text-center mt-3"><mat-spinner diameter="40" style="margin:auto"></mat-spinner></div>
+  } @else if (resumo(); as r) {
+    <div class="kpi-grid">
+      <mat-card class="kpi kpi-accent">
+        <div class="kpi-label">Faturamento hoje</div>
+        <div class="kpi-value">{{ r.faturamentoDia | currency:'BRL' }}</div>
+        <div class="kpi-delta">{{ r.pedidosPendentes }} aguardando</div>
+      </mat-card>
+      <mat-card class="kpi kpi-blue">
+        <div class="kpi-label">Pedidos hoje</div>
+        <div class="kpi-value">{{ r.totalPedidosDia }}</div>
+        <div class="kpi-delta">total do dia</div>
+      </mat-card>
+      <mat-card class="kpi kpi-green">
+        <div class="kpi-label">Ticket médio</div>
+        <div class="kpi-value">{{ r.ticketMedio | currency:'BRL' }}</div>
+        <div class="kpi-delta">por pedido</div>
+      </mat-card>
+      <mat-card class="kpi kpi-yellow">
+        <div class="kpi-label">Food cost médio</div>
+        <div class="kpi-value">{{ r.foodCostMedio | number:'1.1-1' }}%</div>
+        <div class="kpi-delta" [class.alerta]="r.foodCostMedio > 35">
+          {{ r.foodCostMedio > 35 ? '⚠ Acima de 35%' : '✓ Dentro do limite' }}
+        </div>
+      </mat-card>
+    </div>
+
+    <div class="dash-grid">
+      <mat-card>
+        <h3 class="card-title">Top 5 pratos mais vendidos</h3>
+        <div class="chart-wrap">
+          <canvas baseChart [data]="barChartData()" [options]="barChartOptions" type="bar"></canvas>
+        </div>
+      </mat-card>
+
+      <mat-card>
+        <h3 class="card-title">Alertas de estoque <span class="badge">{{ alertas().length }}</span></h3>
+        @if (alertas().length === 0) {
+          <p class="ok-msg">✓ Estoque normalizado</p>
+        } @else {
+          @for (a of alertas(); track a.id) {
+            <div class="alerta-item">
+              <div>
+                <div class="alerta-nome">{{ a.nome }}</div>
+                <div class="alerta-un">{{ a.unidadeMedida }}</div>
+              </div>
+              <span class="status-chip" [class.status-cancelado]="(a.saldoAtual ?? 0) <= 0"
+                    [class.status-em_preparo]="(a.saldoAtual ?? 0) > 0">
+                {{ a.saldoAtual | number:'1.2-2' }} {{ a.unidadeMedida }}
+              </span>
+            </div>
+          }
+        }
+      </mat-card>
+    </div>
+  }
+</div>

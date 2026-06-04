@@ -1,0 +1,36 @@
+.topbar .logo { font-weight: 700; }
+.vazio { text-align: center; padding: 48px;
+  .emoji { font-size: 48px; }
+  h3 { margin: 12px 0 8px; }
+  p { color: #888; margin-bottom: 20px; }
+}
+.pedido-card { margin-bottom: 16px; padding: 16px;
+  .pedido-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;
+    h3 { margin: 0; font-size: 16px; }
+    .data { font-size: 12px; color: #999; }
+    .pedido-head-right { text-align: right; }
+    .valor { display: block; font-size: 16px; font-weight: 700; color: #ff5722; margin-top: 4px; }
+  }
+  .itens { font-size: 13px; color: #666; margin-bottom: 12px;
+    .item { margin-right: 12px; }
+  }
+  .endereco { font-size: 12px; color: #999; display: flex; align-items: center; gap: 4px; margin: 0 0 12px;
+    mat-icon { font-size: 16px; width: 16px; height: 16px; }
+  }
+}
+.timeline { display: flex; align-items: center; overflow-x: auto; padding: 8px 0;
+  .etapa { display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0;
+    .bolinha { width: 28px; height: 28px; border-radius: 50%; background: #e0e0e0; color: #999;
+      display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700;
+      &.feito { background: #4caf50; color: #fff; }
+      &.atual { background: #ff5722; color: #fff; box-shadow: 0 0 0 4px rgba(255,87,34,.2); }
+    }
+    .etapa-label { font-size: 9px; color: #999; white-space: nowrap; }
+  }
+  .linha { flex: 1; height: 2px; background: #e0e0e0; min-width: 16px; margin-bottom: 16px;
+    &.feito { background: #4caf50; }
+  }
+}
+.cancelado { display: flex; align-items: center; gap: 8px; color: #c62828; font-size: 13px;
+  background: #ffebee; padding: 10px; border-radius: 8px;
+}

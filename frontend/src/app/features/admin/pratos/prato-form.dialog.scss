@@ -1,0 +1,6 @@
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ficha-secao { border-top: 1px solid #eee; margin-top: 12px; padding-top: 16px;
+  h3 { font-size: 14px; margin: 0 0 12px; small { color: #999; font-weight: 400; } }
+  .rend { width: 200px; }
+}
+.item-ficha { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 8px; align-items: center; }

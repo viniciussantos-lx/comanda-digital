@@ -1,0 +1,19 @@
+.kpi { padding: 18px;
+  .kpi-label { font-size: 12px; color: #888; text-transform: uppercase; }
+  .kpi-value { font-size: 26px; font-weight: 700; margin: 6px 0 4px; }
+  .kpi-delta { font-size: 12px; color: #999; &.alerta { color: #c62828; } }
+  &.kpi-accent { border-top: 3px solid #ff5722; }
+  &.kpi-blue { border-top: 3px solid #2979ff; }
+  &.kpi-green { border-top: 3px solid #00c853; }
+  &.kpi-yellow { border-top: 3px solid #ffb300; }
+}
+.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.card-title { font-size: 15px; margin: 0 0 16px; display: flex; align-items: center; gap: 8px;
+  .badge { background: #ffcdd2; color: #c62828; font-size: 11px; padding: 2px 8px; border-radius: 12px; }
+}
+.chart-wrap { height: 260px; }
+.ok-msg { color: #2e7d32; font-size: 13px; }
+.alerta-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee;
+  .alerta-nome { font-size: 14px; font-weight: 500; }
+  .alerta-un { font-size: 11px; color: #999; }
+}

@@ -1,0 +1,32 @@
+<div class="page-container">
+  <div class="head-row">
+    <div>
+      <h1 class="page-title">Usuários</h1>
+      <p class="page-subtitle">Gestão de usuários internos e clientes (somente ADMIN)</p>
+    </div>
+    <button mat-raised-button color="primary" (click)="novo()"><mat-icon>person_add</mat-icon> Novo Usuário</button>
+  </div>
+
+  <mat-card>
+    @if (carregando()) {
+      <div class="text-center"><mat-spinner diameter="36" style="margin:auto"></mat-spinner></div>
+    } @else {
+      <table mat-table [dataSource]="usuarios()">
+        <ng-container matColumnDef="nome"><th mat-header-cell *matHeaderCellDef>Nome</th><td mat-cell *matCellDef="let u"><strong>{{ u.nome }}</strong></td></ng-container>
+        <ng-container matColumnDef="email"><th mat-header-cell *matHeaderCellDef>E-mail</th><td mat-cell *matCellDef="let u">{{ u.email }}</td></ng-container>
+        <ng-container matColumnDef="telefone"><th mat-header-cell *matHeaderCellDef>Telefone</th><td mat-cell *matCellDef="let u">{{ u.telefone || '–' }}</td></ng-container>
+        <ng-container matColumnDef="perfil"><th mat-header-cell *matHeaderCellDef>Perfil</th><td mat-cell *matCellDef="let u"><span class="status-chip {{ perfilCor(u.perfil) }}">{{ u.perfil }}</span></td></ng-container>
+        <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>Status</th><td mat-cell *matCellDef="let u"><span class="status-chip status-{{ u.status.toLowerCase() }}">{{ u.status }}</span></td></ng-container>
+        <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef>Ações</th>
+          <td mat-cell *matCellDef="let u">
+            <button mat-icon-button color="primary" (click)="editar(u)"><mat-icon>edit</mat-icon></button>
+            @if (u.status === 'ATIVO') { <button mat-icon-button color="warn" (click)="inativar(u)"><mat-icon>block</mat-icon></button> }
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+        <tr mat-row *matRowDef="let row; columns: colunas"></tr>
+      </table>
+      @if (usuarios().length === 0) { <p class="text-center mt-2">Nenhum usuário encontrado</p> }
+    }
+  </mat-card>
+</div>

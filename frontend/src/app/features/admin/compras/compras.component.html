@@ -1,0 +1,26 @@
+<div class="page-container">
+  <h1 class="page-title">Pedidos de Compra</h1>
+  <p class="page-subtitle">Reabastecimento de estoque</p>
+  <mat-card>
+    @if (carregando()) {
+      <div class="text-center"><mat-spinner diameter="36" style="margin:auto"></mat-spinner></div>
+    } @else {
+      <table mat-table [dataSource]="compras()">
+        <ng-container matColumnDef="id"><th mat-header-cell *matHeaderCellDef>#</th><td mat-cell *matCellDef="let c"><strong>#{{ c.id }}</strong></td></ng-container>
+        <ng-container matColumnDef="fornecedor"><th mat-header-cell *matHeaderCellDef>Fornecedor</th><td mat-cell *matCellDef="let c">{{ c.fornecedorNome }}</td></ng-container>
+        <ng-container matColumnDef="total"><th mat-header-cell *matHeaderCellDef>Total</th><td mat-cell *matCellDef="let c"><strong>{{ c.valorTotal | currency:'BRL' }}</strong></td></ng-container>
+        <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>Status</th><td mat-cell *matCellDef="let c"><span class="status-chip status-{{ c.status.toLowerCase() }}">{{ c.status }}</span></td></ng-container>
+        <ng-container matColumnDef="data"><th mat-header-cell *matHeaderCellDef>Data</th><td mat-cell *matCellDef="let c">{{ c.criadoEm | date:'dd/MM HH:mm' }}</td></ng-container>
+        <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef>Ações</th>
+          <td mat-cell *matCellDef="let c">
+            @if (c.status === 'RASCUNHO') { <button mat-stroked-button color="primary" (click)="enviar(c)">Enviar</button> }
+            @if (c.status === 'ENVIADO') { <button mat-stroked-button color="accent" (click)="receber(c)">✓ Receber</button> }
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+        <tr mat-row *matRowDef="let row; columns: colunas"></tr>
+      </table>
+      @if (compras().length === 0) { <p class="text-center mt-2">Nenhum pedido de compra</p> }
+    }
+  </mat-card>
+</div>

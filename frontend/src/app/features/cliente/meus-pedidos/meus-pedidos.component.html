@@ -1,0 +1,67 @@
+<mat-toolbar color="primary" class="topbar">
+  <button mat-icon-button (click)="voltarCardapio()"><mat-icon>arrow_back</mat-icon></button>
+  <span class="logo">Meus Pedidos</span>
+  <span class="spacer"></span>
+  <button mat-button (click)="sair()"><mat-icon>logout</mat-icon> Sair</button>
+</mat-toolbar>
+
+<div class="page-container">
+  @if (carregando()) {
+    <div class="text-center mt-3"><mat-spinner diameter="40" style="margin:auto"></mat-spinner></div>
+  } @else if (pedidos().length === 0) {
+    <mat-card class="vazio">
+      <div class="emoji">🛒</div>
+      <h3>Nenhum pedido ainda</h3>
+      <p>Monte seu primeiro pedido no cardápio!</p>
+      <button mat-raised-button color="primary" (click)="voltarCardapio()">Ver cardápio</button>
+    </mat-card>
+  } @else {
+    @for (pedido of pedidos(); track pedido.id) {
+      <mat-card class="pedido-card">
+        <div class="pedido-head">
+          <div>
+            <h3>Pedido #{{ pedido.id }}</h3>
+            <span class="data">{{ pedido.criadoEm | date:'dd/MM HH:mm' }}</span>
+          </div>
+          <div class="pedido-head-right">
+            <span class="status-chip status-{{ pedido.status.toLowerCase() }}">{{ labelStatus(pedido.status) }}</span>
+            <span class="valor">{{ pedido.valorTotal | currency:'BRL' }}</span>
+          </div>
+        </div>
+
+        <div class="itens">
+          @for (item of pedido.itens; track item.id) {
+            <span class="item">{{ item.quantidade }}× {{ item.pratoNome }}</span>
+          }
+        </div>
+
+        @if (pedido.enderecoEntrega) {
+          <p class="endereco"><mat-icon>place</mat-icon> {{ pedido.enderecoEntrega }}</p>
+        }
+
+        @if (pedido.status !== 'CANCELADO') {
+          <div class="timeline">
+            @for (etapa of fluxo; track etapa; let i = $index) {
+              <div class="etapa">
+                <div class="bolinha"
+                  [class.feito]="i < indiceStatus(pedido.status)"
+                  [class.atual]="i === indiceStatus(pedido.status)">
+                  @if (i < indiceStatus(pedido.status)) { ✓ } @else { {{ i + 1 }} }
+                </div>
+                <span class="etapa-label">{{ labelStatus(etapa) }}</span>
+              </div>
+              @if (i < fluxo.length - 1) {
+                <div class="linha" [class.feito]="i < indiceStatus(pedido.status)"></div>
+              }
+            }
+          </div>
+        } @else {
+          <div class="cancelado">
+            <mat-icon>cancel</mat-icon>
+            Cancelado{{ pedido.motivoCancelamento ? ': ' + pedido.motivoCancelamento : '' }}
+          </div>
+        }
+      </mat-card>
+    }
+  }
+</div>

@@ -1,0 +1,78 @@
+<h2 mat-dialog-title>{{ prato ? 'Editar' : 'Novo' }} Prato</h2>
+<mat-dialog-content [formGroup]="form">
+  <div class="form-row">
+    <mat-form-field appearance="outline">
+      <mat-label>Nome *</mat-label>
+      <input matInput formControlName="nome">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Categoria *</mat-label>
+      <mat-select formControlName="categoriaId">
+        @for (c of categorias(); track c.id) { <mat-option [value]="c.id">{{ c.nome }}</mat-option> }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Descrição</mat-label>
+    <input matInput formControlName="descricao">
+  </mat-form-field>
+
+  <div class="form-row">
+    <mat-form-field appearance="outline">
+      <mat-label>Preço de venda (R$) *</mat-label>
+      <input matInput type="number" step="0.01" formControlName="precoVenda">
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Tempo de preparo (min)</mat-label>
+      <input matInput type="number" formControlName="tempoPreparoMin">
+    </mat-form-field>
+  </div>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>URL da foto (opcional)</mat-label>
+    <input matInput formControlName="fotoUrl">
+  </mat-form-field>
+
+  <div class="ficha-secao">
+    <h3>Ficha Técnica <small>(necessária para ativar o prato)</small></h3>
+    <mat-form-field appearance="outline" class="rend">
+      <mat-label>Rendimento (porções)</mat-label>
+      <input matInput type="number" step="0.001" formControlName="rendimento">
+    </mat-form-field>
+
+    <div formArrayName="itens">
+      @for (item of itens.controls; track $index) {
+        <div class="item-ficha" [formGroupName]="$index">
+          <mat-form-field appearance="outline">
+            <mat-label>Ingrediente</mat-label>
+            <mat-select formControlName="ingredienteId">
+              @for (ing of ingredientes(); track ing.id) {
+                <mat-option [value]="ing.id">{{ ing.nome }} ({{ ing.unidadeMedida }})</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Qtd</mat-label>
+            <input matInput type="number" step="0.001" formControlName="quantidade">
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Fator Cor.</mat-label>
+            <input matInput type="number" step="0.001" formControlName="fatorCorrecao">
+          </mat-form-field>
+          <button mat-icon-button color="warn" (click)="removerItem($index)"><mat-icon>delete</mat-icon></button>
+        </div>
+      }
+    </div>
+    <button mat-stroked-button (click)="adicionarItem()"><mat-icon>add</mat-icon> Adicionar ingrediente</button>
+
+    <mat-form-field appearance="outline" class="full-width mt-2">
+      <mat-label>Modo de preparo (opcional)</mat-label>
+      <textarea matInput rows="3" formControlName="modoPreparo"></textarea>
+    </mat-form-field>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="ref.close()">Cancelar</button>
+  <button mat-raised-button color="primary" (click)="salvar()" [disabled]="salvando()">💾 Salvar prato</button>
+</mat-dialog-actions>

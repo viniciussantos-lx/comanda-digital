@@ -1,0 +1,43 @@
+<div class="page-container">
+  <h1 class="page-title">Fila da Cozinha</h1>
+  <p class="page-subtitle">Atualização automática a cada 30 segundos</p>
+
+  <div class="kanban">
+    @for (col of colunas; track col.status) {
+      <div class="coluna">
+        <div class="coluna-head">{{ col.titulo }} <span class="contador">{{ porStatus(col.status).length }}</span></div>
+
+        @for (p of porStatus(col.status); track p.id) {
+          <mat-card class="kanban-card" [class.urgente]="minutos(p.criadoEm) > 20">
+            <div class="card-num">#{{ p.id }}</div>
+            <div class="card-cliente">👤 {{ p.usuarioNome }}</div>
+            <div class="card-itens">
+              @for (item of p.itens; track item.id) {
+                <div>{{ item.quantidade }}× {{ item.pratoNome }}
+                  @if (item.observacoes) { <em class="obs">📝 {{ item.observacoes }}</em> }
+                </div>
+              }
+            </div>
+            <div class="card-foot">
+              <span class="valor">{{ p.valorTotal | currency:'BRL' }}</span>
+              <span class="tempo" [class.atrasado]="minutos(p.criadoEm) > 20">⏱ {{ minutos(p.criadoEm) }}min</span>
+            </div>
+            <div class="card-acoes">
+              @if (col.status === 'RECEBIDO') {
+                <button mat-raised-button color="primary" (click)="avancar(p, 'CONFIRMADO')">✓ Confirmar</button>
+              }
+              @if (col.status === 'CONFIRMADO') {
+                <button mat-raised-button color="primary" (click)="avancar(p, 'EM_PREPARO')">▶ Iniciar</button>
+              }
+              @if (col.status === 'EM_PREPARO') {
+                <button mat-raised-button color="primary" (click)="avancar(p, 'PRONTO')">✓ Pronto</button>
+              }
+            </div>
+          </mat-card>
+        } @empty {
+          <div class="vazio">Vazio</div>
+        }
+      </div>
+    }
+  </div>
+</div>
