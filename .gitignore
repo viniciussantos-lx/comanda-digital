@@ -1,0 +1,25 @@
+# Backend
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Frontend Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env (mantém .env.example, ignora .env real com segredos)
+.env
+
+# Logs
+*.log
